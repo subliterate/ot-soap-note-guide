@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OT SOAP Note Drafting — Skill Guide</title>
+<style>
+  :root {
+    --bg: #f4f7f8;
+    --surface: #ffffff;
+    --ink: #1c2b2e;
+    --ink-soft: #52676b;
+    --teal: #0f8b8d;
+    --teal-dark: #0b6668;
+    --teal-tint: #e4f4f4;
+    --amber: #d98c3d;
+    --amber-tint: #fbf0e2;
+    --line: #e1e8e9;
+    --shadow: 0 8px 30px rgba(16, 60, 62, 0.08);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1517;
+      --surface: #161f22;
+      --ink: #eaf2f2;
+      --ink-soft: #9fb3b6;
+      --teal: #3fc7c9;
+      --teal-dark: #7fe0e1;
+      --teal-tint: #10292a;
+      --amber: #e8a969;
+      --amber-tint: #2a2216;
+      --line: #253133;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    padding: 0 0 80px;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header.hero {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(15,139,141,0.16), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(217,140,61,0.12), transparent 40%),
+      var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 64px 24px 48px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    background: var(--teal-tint);
+    border: 1px solid var(--teal);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4.5vw, 42px);
+    margin: 20px auto 12px;
+    max-width: 700px;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  section {
+    margin-top: 44px;
+  }
+
+  h2 {
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .section-lead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .soap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 640px) {
+    .soap-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--card-accent, var(--teal));
+  }
+
+  .card .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--card-accent, var(--teal));
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .card p, .card ul {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .card ul {
+    padding-left: 18px;
+    margin-top: 8px;
+  }
+
+  .card li { margin-bottom: 6px; }
+
+  .card.s { --card-accent: #3f8ce0; }
+  .card.o { --card-accent: #0f8b8d; }
+  .card.a { --card-accent: #d98c3d; }
+  .card.p { --card-accent: #7d5fd3; }
+
+  .callout {
+    background: var(--amber-tint);
+    border: 1px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-size: 14.5px;
+  }
+
+  .callout strong { color: var(--amber); }
+
+  pre {
+    background: #0e2426;
+    color: #d7f3f2;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    font-size: 14px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+    line-height: 1.6;
+  }
+
+  pre .tag { color: #6fd6d6; font-weight: 700; }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    background: var(--teal-tint);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .chip b { color: var(--teal-dark); }
+
+  .reminders {
+    display: grid;
+    gap: 14px;
+  }
+
+  .reminder {
+    display: flex;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .reminder .icon {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal-tint);
+    color: var(--teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .reminder p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  code {
+    background: var(--teal-tint);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.92em;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">Claude Code Skill</span>
+  <h1>OT SOAP Note Drafting</h1>
+  <p class="subtitle">
+    Turn a handful of session bullets into a complete, billing-defensible
+    Subjective / Objective / Assessment / Plan note for adult and general
+    outpatient occupational therapy.
+  </p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>The four sections</h2>
+    <p class="section-lead">Each section has one job — don't let them blur together.</p>
+    <div class="soap-grid">
+      <div class="card s">
+        <span class="letter">S</span>
+        <h3>Subjective</h3>
+        <p>Patient/caregiver report in their own words or paraphrased — pain level, perceived difficulty, motivation, complaints since last visit. One to three sentences.</p>
+      </div>
+      <div class="card o">
+        <span class="letter">O</span>
+        <h3>Objective</h3>
+        <ul>
+          <li>Interventions performed, named specifically, with cueing level (min / mod / max, verbal or physical, or independent)</li>
+          <li>Quantifiable data: AROM/PROM in degrees, MMT grade, standardized scores, timed performance, reps/sets</li>
+          <li>Functional task performance framed against a baseline</li>
+        </ul>
+      </div>
+      <div class="card a">
+        <span class="letter">A</span>
+        <h3>Assessment</h3>
+        <p>Clinical reasoning, not a repeat of the data. Interpret progress toward goals, and state <em>why skilled OT is still required</em> — this is what justifies medical necessity. Flag new deficits, safety concerns, or barriers.</p>
+      </div>
+      <div class="card p">
+        <span class="letter">P</span>
+        <h3>Plan</h3>
+        <p>Concrete next steps — continue POC at stated frequency/duration, or note changes: goal update, new intervention, discharge planning, equipment, referral.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Output format</h2>
+    <p class="section-lead">Concise by default — a typical outpatient note runs 100–200 words total.</p>
+    <pre><span class="tag">S:</span> ...
+<span class="tag">O:</span> ...
+<span class="tag">A:</span> ...
+<span class="tag">P:</span> ...</pre>
+  </section>
+
+  <section>
+    <h2>Standard abbreviations</h2>
+    <p class="section-lead">Used where natural, never invented.</p>
+    <div class="chip-row">
+      <span class="chip"><b>AROM/PROM</b> active/passive range of motion</span>
+      <span class="chip"><b>MMT</b> manual muscle test</span>
+      <span class="chip"><b>ADL/IADL</b> (instrumental) activities of daily living</span>
+      <span class="chip"><b>min A / mod A / max A</b> assistance level</span>
+      <span class="chip"><b>WNL</b> within normal limits</span>
+      <span class="chip"><b>UE/LE</b> upper / lower extremity</span>
+      <span class="chip"><b>pt</b> patient</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Guardrails</h2>
+    <div class="reminders">
+      <div class="reminder">
+        <span class="icon">✓</span>
+        <p>Ask for the patient's stated goal/diagnosis, prior level of function, and current POC frequency/duration if missing — everything else can be drafted from the bullets given.</p>
+      </div>
+      <div class="reminder">
+        <span class="icon">✓</span>
+        <p>Never invent clinical data — ROM numbers, scores, diagnoses — the user didn't provide. Leave a placeholder like <code>[ROM not specified]</code> instead of guessing.</p>
+      </div>
+      <div class="reminder">
+        <span class="icon">✓</span>
+        <p>If bullets include real patient names or identifiers, flag it and suggest de-identifying before the note is stored anywhere outside the record system.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout" style="margin-top: 44px;">
+    <strong>Reminder:</strong> "Patient tolerated treatment well" alone does not justify skilled care.
+    Every Assessment line should tie back to a functional deficit that only OT expertise can grade,
+    adapt, teach around, or make safe.
+  </div>
+
+  <footer>
+    Source skill: <code>~/.claude/skills/ot-soap-note/SKILL.md</code>
+  </footer>
+
+</div>
+
+</body>
+</html>
